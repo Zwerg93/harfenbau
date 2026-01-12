@@ -1,7 +1,306 @@
-.bg-custom {
-  background-image: url("../../../assets/Harfenlehrer/header_seminare.jpg");
-  background-repeat: no-repeat;
-  background-size: cover ;
-  background-position: top;
-  height: 48vh; /* Höhe auf 25% der Viewport-Höhe setzen */
+$primary-color: #5d4037;
+$accent-color: #8d6e63;
+$text-color: #333;
+$bg-light: #f9f9f9;
+
+.seminare-container {
+  padding-bottom: 4rem;
+}
+
+.page-header {
+  background-color: $primary-color;
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+  }
+
+  p {
+    opacity: 0.9;
+    font-size: 1.2rem;
+  }
+}
+
+.content-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.event-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+
+  @media(min-width: 768px) {
+    flex-direction: row;
+  }
+
+  .event-image {
+    position: relative;
+    width: 100%;
+
+    @media(min-width: 768px) {
+      width: 40%;
+      min-height: 100%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .date-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: $primary-color;
+      color: white;
+      padding: 0.8rem;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+      span {
+        display: block;
+        line-height: 1;
+      }
+
+      .day {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.2rem;
+      }
+
+      .month {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .event-details {
+    padding: 2rem;
+    flex: 1;
+
+    h2 {
+      color: $primary-color;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      background: $bg-light;
+      padding: 1rem;
+      border-radius: 4px;
+
+      @media(min-width: 500px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+
+        .label {
+          font-size: 0.85rem;
+          color: #777;
+          text-transform: uppercase;
+          margin-bottom: 0.2rem;
+        }
+
+        .value {
+          font-weight: 500;
+          color: $text-color;
+        }
+      }
+    }
+
+    .description {
+      margin-bottom: 2rem;
+
+      p {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        color: #555;
+      }
+    }
+
+    .registration-box {
+      border-top: 1px solid #eee;
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      @media(min-width: 600px) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: $text-color;
+      }
+
+      p {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        color: #666;
+
+        @media(min-width: 600px) {
+          margin-bottom: 0;
+          margin-right: 1rem;
+        }
+      }
+
+      .register-button {
+        background-color: $accent-color;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: darken($accent-color, 10%);
+        }
+      }
+    }
+  }
+}
+
+// Accommodation / Übernachtung Styles
+.accommodation-section {
+  margin-bottom: 3rem;
+  margin-top: 4rem;
+  border-top: 1px solid #eee;
+  padding-top: 3rem;
+
+  h2 {
+    font-size: 2rem;
+    color: $primary-color;
+    margin-bottom: 2rem;
+    text-align: left;
+    font-weight: 300;
+  }
+
+  .accommodation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media(min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .accommodation-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: $text-color;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid $accent-color;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .contact-details {
+
+      .label {
+        font-weight: bold;
+        margin-bottom: 0.3rem;
+        color: #777;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .phone-link {
+        display: block;
+        color: $primary-color;
+        font-size: 1.2rem;
+        text-decoration: none;
+        margin-bottom: 1.2rem;
+        font-weight: 500;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      .website-btn {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: white;
+        border: 1px solid $primary-color;
+        color: $primary-color;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+
+        &:hover {
+          background-color: $primary-color;
+          color: white;
+        }
+      }
+    }
+
+    .acc-image {
+      margin-top: 1.5rem;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 200px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+.no-more-events {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  margin-top: 3rem;
+  padding: 2rem;
+  background-color: lighten($bg-light, 1%);
+  border-radius: 8px;
 }

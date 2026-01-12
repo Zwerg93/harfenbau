@@ -1,48 +1,101 @@
-<section class="bg-custom">
-  <div class="py-5"></div>
-  <div class="py-4"></div>
-  <p class="text-center align-center h1 py-5">Seminare</p>
-</section>
+<div class="seminare-container">
 
+  <header class="page-header">
+    <h1>Seminare & Workshops</h1>
+    <p>Tauchen Sie ein in die Welt der Musik</p>
+  </header>
 
-<section>
-  <div class="py-3"></div>
-  <div class="container w-75 py-3 border-bottom border-white">
-    <p class="h1 py-2">Aktuelles:</p>
-    <p class="h2">Harfenseminar mit Arianna Savall</p>
-    <p class="h3">Wann: 2.-4. Mai</p>
-    <p class="h3">Beginn: Freitag 10:00 Uhr</p>
-    <p class="h3">Wo: Handenberg</p>
+  <div class="content-wrapper">
 
-    <p class="h3">Anmeldung: Franz Reschenhofer | <a href="tel:+43 0676 630 8667">+43 0676 630 8667</a></p>
-  </div>
-</section>
+    <!-- Seminar Eintrag -->
+    <article class="event-card">
+      <div class="event-image">
+        <img src="assets/content/ArianaHarfenWorkshopTitle.jpg" alt="Harfenseminar mit Ariana und Petter Udland">
+        <div class="date-badge">
+          <span class="day">01-03</span>
+          <span class="month">Mai</span>
+        </div>
+      </div>
 
-<section>
-  <div class="container w-75 py-3 border-bottom border-white">
-    <div class="py-3"></div>
-    <p class="h2">Übernachtung:</p>
+      <div class="event-details">
+        <h2>Harfen Seminar mit Arianna Savall & Gesang mit Petter Udland</h2>
 
-    <p class="h3">Hotel-Pension KAYA</p>
-    <p class="h3">Kontakt: </p>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Wann:</span>
+            <span class="value">1. - 3. Mai</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Start:</span>
+            <span class="value">1. Mai, 10:00 Uhr</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Wo:</span>
+            <span class="value">Meisterwerkstatt Franz Reschenhofer</span>
+          </div>
+        </div>
 
-    <p class="h3">Telefon: <a href="tel: +43 0660 9534810"> +43 0660 9534810</a> </p>
-    <a href="https://g.co/kgs/qGdF5MT" class="h3">Zur Website</a>
-  </div>
-</section>
+        <div class="description">
+          <p>
+            Erleben Sie ein einzigartiges Wochenende voller Musik. Wir freuen uns, ein besonderes Seminar
+            ankündigen zu dürfen: Ein Harfen-Workshop geleitet von Arianna Savall, begleitet von Gesangsunterricht
+            mit Petter Udland.
+          </p>
+          <p>
+            Egal ob Anfänger oder Fortgeschrittene – lassen Sie sich inspirieren und vertiefen Sie
+            Ihr Können in einer kreativen und familiären Atmosphäre.
+          </p>
+        </div>
 
+        <div class="registration-box">
+          <h3>Anmeldung & Kontakt</h3>
+          <p>Die Anmeldung erfolgt direkt bei Franz Reschenhofer.</p>
+          <a routerLink="/kontakt" class="register-button">Jetzt anmelden</a>
+        </div>
+      </div>
+    </article>
 
-<section>
-  <div class="container w-75 py-3 border-bottom border-white">
-    <div class="py-3"></div>
+    <!-- Übernachtungsmöglichkeiten -->
+    <section class="accommodation-section">
+      <h2>Übernachtung</h2>
 
-    <p class="h3">Gasthaus Scharinger</p>
-    <p class="h3">Kontakt: </p>
+      <div class="accommodation-grid">
+        <!-- Hotel-Pension KAYA -->
+        <div class="accommodation-card">
+          <div class="acc-content">
+            <h3>Hotel-Pension KAYA</h3>
+            <div class="contact-details">
+              <p class="label">Kontakt:</p>
+              <a href="tel:+4306609534810" class="phone-link">
+                +43 0660 9534810
+              </a>
+              <a href="https://g.co/kgs/qGdF5MT" target="_blank" class="website-btn">Zur Website &rarr;</a>
+            </div>
+          </div>
+        </div>
 
-    <p class="h3">Telefon: <a href="tel: +43 07748 8077"> +43 07748 8077</a> </p>
+        <!-- Gasthaus Scharinger -->
+        <div class="accommodation-card">
+          <div class="acc-content">
+            <h3>Gasthaus Scharinger</h3>
+            <div class="contact-details">
+              <p class="label">Kontakt:</p>
+              <a href="tel:+43077488077" class="phone-link">
+                +43 07748 8077
+              </a>
+            </div>
+          </div>
+          <div class="acc-image">
+            <img src="assets/content/LucaNicoli.jpeg" alt="Gasthaus Scharinger">
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="col-lg-5 col-xl-4 ">
-      <img class="img-fluid border-bottom py-3 w-100" src="assets/content/LucaNicoli.jpeg" alt="">
+    <!-- Platzhalter für zukünftige Seminare -->
+    <div class="no-more-events">
+      <p>Weitere Termine werden in Kürze bekanntgegeben.</p>
     </div>
+
   </div>
-</section>
+</div>

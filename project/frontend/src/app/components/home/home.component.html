@@ -1,3 +1,119 @@
-<app-seminare>
+<div class="home-container">
 
-</app-seminare>
+  <!-- Hero Section / Willkommensbereich -->
+  <header class="hero-section">
+    <div class="hero-background">
+      <img src="assets/header/banner_instrumente.jpg" alt="Harfenbau Werkstatt Hintergrund" class="hero-img">
+      <div class="overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Harfenbau Reschenhofer</h1>
+      <p class="subtitle">Klang, der berührt. Handwerk, das begeistert.</p>
+      <a routerLink="/instrumente" class="cta-button">Zu den Instrumenten</a>
+    </div>
+  </header>
+
+  <!-- AKTUELLES / NEWS Section -->
+  <section class="news-section content-wrapper">
+    <div class="news-card">
+      <div class="news-badge">Aktuelles</div>
+      <div class="news-grid">
+        <div class="news-image">
+          <img src="assets/content/ArianaHarfenWorkshopTitle.jpg" alt="Harfen Seminar mit Ariana">
+        </div>
+        <div class="news-content">
+          <span class="news-date">1. - 3. Mai</span>
+          <h2>Harfen Seminar & Gesang</h2>
+          <p class="news-subtitle">Mit Arianna Savall & Petter Udland</p>
+          <p class="news-text">
+            Wir leben ein Wochenende mit Musik und Freunden. Das Harfenseminar leitet Arianna Savall, den Gesang leitet  Petter Udland.
+          </p>
+          <div class="news-footer">
+            <span class="info">Anmeldung bei Franz Reschenhofer</span>
+            <a routerLink="/seminare" class="news-link">Details ansehen &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro / Philosophie -->
+  <section class="intro-section content-wrapper">
+    <div class="text-block">
+      <h2>Willkommen in der Meisterwerkstatt</h2>
+      <p>
+        Seit vielen Jahren widme ich mich mit Leidenschaft dem Bau von Harfen.
+        In meiner Werkstatt entstehen Instrumente, die nicht nur durch ihren Klang,
+        sondern auch durch ihre ästhetische Anmutung überzeugen. Ob historische Nachbauten
+        oder moderne Interpretationen – jede Harfe wird mit größter Sorgfalt und Liebe zum Detail gefertigt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Highlight Section: Jede Harfe ein Unikat -->
+  <section class="highlight-section">
+    <div class="highlight-grid content-wrapper">
+      <div class="highlight-image">
+        <img src="assets/content/jede-harfe-ein-liebevolles-unikat.jpg" alt="Jede Harfe ein liebevolles Unikat" loading="lazy">
+      </div>
+      <div class="highlight-text">
+        <h3>Jede Harfe ein liebevolles Unikat</h3>
+        <p>
+          Holz ist ein lebendiger Werkstoff. Jedes Stück hat seinen eigenen Charakter,
+          seine eigene Dichte und seine eigene Geschichte. Ich sehe es als meine Aufgabe,
+          diesen Charakter in meinen Instrumenten zum Klingen zu bringen.
+        </p>
+        <p>
+          Vom ersten Hobelstrich bis zum Aufziehen der Saiten ist es ein langer Weg,
+          an dessen Ende ein Instrument steht, das seinen Spieler ein Leben lang begleiten soll.
+        </p>
+        <a routerLink="/about-franz" class="text-link">Mehr über die Werkstatt erfahren &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Cards -->
+  <section class="cards-section content-wrapper">
+    <h2>Entdecken Sie die Welt der Harfen</h2>
+    <div class="cards-grid">
+
+      <!-- Card 1: Instrumente -->
+      <div class="card">
+        <div class="card-image">
+          <img src="assets/Harfen/Gotisch36/die-gotische-harfe-–-36-saitig_2.jpg" alt="Unsere Instrumente" loading="lazy">
+        </div>
+        <div class="card-content">
+          <h3>Instrumente</h3>
+          <p>Von der gotischen Harfe bis zur modernen Hakenharfe – entdecken Sie mein Portfolio.</p>
+          <a routerLink="/instrumente" class="card-button">Zur Übersicht</a>
+        </div>
+      </div>
+
+      <!-- Card 2: Über Franz -->
+      <div class="card">
+        <div class="card-image">
+          <img src="assets/content/franz_reschenhofer_1.jpg" alt="Franz Reschenhofer bei der Arbeit" loading="lazy">
+        </div>
+        <div class="card-content">
+          <h3>Über mich</h3>
+          <p>Erfahren Sie mehr über meinen Werdegang und meine Philosophie als Instrumentenbauer.</p>
+          <a routerLink="/about-franz" class="card-button">Portrait lesen</a>
+        </div>
+      </div>
+
+      <!-- Card 3: Kontakt -->
+      <div class="card">
+        <div class="card-image">
+          <img src="assets/content/meisterwerkstatt_2.jpg" alt="Kontakt zur Werkstatt" loading="lazy">
+        </div>
+        <div class="card-content">
+          <h3>Kontakt</h3>
+          <p>Haben Sie Fragen oder Interesse an einer Harfe? Ich freue mich auf Ihre Nachricht.</p>
+          <a routerLink="/kontakt" class="card-button">Kontakt aufnehmen</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
