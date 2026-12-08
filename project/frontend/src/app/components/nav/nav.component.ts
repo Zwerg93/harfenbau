@@ -39,6 +39,7 @@ export class NavComponent {
     { label: 'Ausstellungen', path: '/ausstellungen' },
     { label: 'Seminare', path: '/seminare' },
     { label: 'Kontakt', path: '/kontakt' },
+    { label: 'Impressum', path: '/impressum' },
   ];
 
   /** Am Handy das Menü nach einem Klick automatisch schließen. */
