@@ -1,21 +1,12 @@
 import { Component } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { LightboxComponent } from '../../../../lightbox/lightbox.component';
-
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-tribella',
   templateUrl: './tribella.component.html',
-  styleUrls: ['./tribella.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class TribellaComponent {
-  showDialog:boolean = true;
-  constructor(private dialog: MatDialog) {}
-
-  openLightbox(imageUrl: string): void {
-    this.dialog.open(LightboxComponent, {
-      data: imageUrl
-    });
-  }
-
+  readonly showDialog = true;
 }

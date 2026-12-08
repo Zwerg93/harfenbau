@@ -1,16 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-gotische-h25-s',
   templateUrl: './gotische-h25-s.component.html',
-  styleUrls: ['./gotische-h25-s.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class GotischeH25SComponent {
-  showDialog:boolean = true;
-  constructor(private dialog: MatDialog) {}
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

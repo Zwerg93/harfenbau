@@ -1,3 +1,4 @@
+@use 'sass:color';
 // Variablen für konsistentes Design
 $primary-color: #5d4037; // Ein warmer Braunton für Holzoptik
 $accent-color: #8d6e63;
@@ -249,7 +250,7 @@ $font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     line-height: 1.8;
     max-width: 800px;
     margin: 0 auto;
-    color: lighten($text-color, 10%);
+    color: color.adjust($text-color, $lightness: 10%);
   }
 }
 
@@ -399,7 +400,7 @@ $font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
         transition: background-color 0.3s;
 
         &:hover {
-          background-color: darken($primary-color, 10%);
+          background-color: color.adjust($primary-color, $lightness: -10%);
         }
       }
     }

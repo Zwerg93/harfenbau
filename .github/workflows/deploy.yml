@@ -1,0 +1,86 @@
+# Baut die Angular-Seite und lädt sie per FTP auf den cPanel-Webspace.
+#
+#  - Push auf "main"                 -> LIVE (harfenbau.at     -> public_html)
+#  - Push auf jeden anderen Branch   -> DEV  (dev.harfenbau.at -> public_html/dev/frontend)
+#  - Actions -> Deploy -> "Run workflow" -> Ziel frei wählbar
+#
+# Benötigte Secrets (GitHub -> Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER    ftp.harfenbau.at
+#   FTP_USERNAME  FTP-Konto, das auf den Ordner public_html beschränkt ist (z.B. deploy@harfenbau.at)
+#   FTP_PASSWORD  Passwort dieses Kontos
+# Anleitung: DEPLOYMENT.md
+
+name: Deploy
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Wohin hochladen?'
+        type: choice
+        options: [dev, live]
+        default: dev
+
+concurrency:
+  group: deploy-${{ github.event.inputs.target || (github.ref_name == 'main' && 'live' || 'dev') }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ (github.event.inputs.target || (github.ref_name == 'main' && 'live' || 'dev')) == 'live' && 'production' || 'dev' }}
+    env:
+      TARGET: ${{ github.event.inputs.target || (github.ref_name == 'main' && 'live' || 'dev') }}
+    defaults:
+      run:
+        working-directory: project/frontend
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/frontend/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Produktions-Build
+        run: npx ng build --configuration production
+
+      # Pfade relativ zum FTP-Konto, das auf public_html beschränkt ist.
+      # live: direkt in public_html  |  dev: public_html/dev/frontend
+      - name: Zielordner bestimmen
+        id: dir
+        run: |
+          if [ "$TARGET" = "live" ]; then echo "path=./" >> "$GITHUB_OUTPUT"; else echo "path=dev/frontend/" >> "$GITHUB_OUTPUT"; fi
+          echo "Ziel: $TARGET"
+
+      - name: Per FTP hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ steps.dir.outputs.path }}
+          local-dir: project/frontend/dist/frontend/
+          # Verschlüsselt (cPanel unterstützt explizites FTPS auf Port 21). Notfalls "ftp".
+          protocol: ftps
+          port: 21
+          # Die Dev-Seite liegt in public_html/dev -> beim Live-Upload nie anfassen.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            dev/**
+            .well-known/**
+            cgi-bin/**
+          # Nur geänderte Dateien hochladen. Gelöscht werden nur Dateien, die dieses Script
+          # selbst früher hochgeladen hat; alles andere auf dem Server bleibt unberührt.
+          dangerous-clean-slate: false

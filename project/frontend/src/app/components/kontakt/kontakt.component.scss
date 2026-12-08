@@ -5,3 +5,87 @@
   background-position: top;
   height: 48vh; /* Höhe auf 25% der Viewport-Höhe setzen */
 }
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+
+  .qa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover { background: #daa520; color: #000; }
+  }
+}
+
+.map {
+  max-height: 70vh;
+  border-radius: 0;
+}
+
+.contact-section {
+  padding: 3.5rem 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 1050px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  h2 { font-size: 2rem; margin-bottom: 1rem; }
+  h3 { font-size: 1.2rem; margin: 1.25rem 0 0.25rem; }
+  p, address { font-size: 1.1rem; font-weight: 300; }
+  address { margin-bottom: 1.25rem; line-height: 1.6; }
+  .lead-text { font-size: 1.3rem; margin-bottom: 0; }
+
+  .notice {
+    background: rgba(255, 255, 255, 0.35);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+  }
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  font-size: 1.1rem;
+
+  dt { font-weight: 500; }
+  dd { margin: 0; font-weight: 300; }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+    &:hover { color: #5d4037; }
+  }
+}
+
+.btn-route {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+
+  &:hover { background: #5d4037; color: #fff; }
+}

@@ -1,18 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-doble-aragones',
   templateUrl: './doble-aragones.component.html',
-  styleUrls: ['./doble-aragones.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class DobleAragonesComponent {
-  showDialog: boolean = true;
-
-  constructor(private dialog: MatDialog) {
-  }
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }
