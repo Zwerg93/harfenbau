@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.lightbox {
+  margin: 0;
+  text-align: center;
+
+  img {
+    display: block;
+    max-width: 92vw;
+    max-height: 84vh;
+    margin: 0 auto;
+    object-fit: contain;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  figcaption {
+    color: #fff;
+    padding: 0.6rem 0 0;
+    font-size: 1rem;
+
+    .counter {
+      opacity: 0.7;
+      margin-left: 0.75rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+.lb-btn {
+  position: fixed;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(218, 165, 32, 0.95);
+  }
+}
+
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }

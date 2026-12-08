@@ -1,18 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-algebra',
   templateUrl: './algebra.component.html',
-  styleUrls: ['./algebra.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class AlgebraComponent {
-  showDialog: boolean = true;
-
-  constructor(private dialog: MatDialog) {
-  }
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

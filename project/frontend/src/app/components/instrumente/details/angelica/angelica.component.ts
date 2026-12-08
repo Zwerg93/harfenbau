@@ -1,18 +1,12 @@
-import {Component} from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-angelica',
   templateUrl: './angelica.component.html',
-  styleUrls: ['./angelica.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class AngelicaComponent {
-  showDialog: boolean = true;
-
-  constructor(private dialog: MatDialog) {
-  }
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

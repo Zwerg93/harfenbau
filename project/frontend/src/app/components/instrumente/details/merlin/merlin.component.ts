@@ -1,18 +1,12 @@
-import {Component} from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-merlin',
   templateUrl: './merlin.component.html',
-  styleUrls: ['./merlin.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class MerlinComponent {
-  showDialog: boolean = true;
-
-  constructor(private dialog: MatDialog) {
-  }
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

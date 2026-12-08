@@ -1,18 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-keltisch',
   templateUrl: './keltisch.component.html',
-  styleUrls: ['./keltisch.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class KeltischComponent {
-  showDialog: boolean = true;
-
-  constructor(private dialog: MatDialog) {
-  }
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

@@ -1,16 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-windharfen',
   templateUrl: './windharfen.component.html',
-  styleUrls: ['./windharfen.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class WindharfenComponent2 {
-  showDialog:boolean = true;
-  constructor(private dialog: MatDialog) {}
-
-  openLightbox(imageUrl: string): void {
-
-  }
+  readonly showDialog = true;
 }

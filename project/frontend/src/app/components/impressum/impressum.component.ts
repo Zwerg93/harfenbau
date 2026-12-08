@@ -2,9 +2,9 @@ import {Component, OnInit} from '@angular/core';
 import {Meta, Title} from "@angular/platform-browser";
 
 @Component({
-  selector: 'app-impressum',
-  templateUrl: './impressum.component.html',
-  styleUrls: ['./impressum.component.scss']
+    selector: 'app-impressum',
+    templateUrl: './impressum.component.html',
+    styleUrls: ['./impressum.component.scss'],
 })
 export class ImpressumComponent implements OnInit {
 

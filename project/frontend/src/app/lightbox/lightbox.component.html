@@ -1,3 +1,17 @@
-<div class="">
-  <img class=" position-left img-fluid" [src]="imageUrl" (click)="close()">
-</div>
+<figure class="lightbox">
+  <img [src]="current().src" [alt]="current().alt" (click)="hasMany ? next() : close()">
+  @if (current().alt || hasMany) {
+    <figcaption>
+      {{ current().alt }}
+      @if (hasMany) {
+        <span class="counter">{{ index() + 1 }} / {{ images.length }}</span>
+      }
+    </figcaption>
+  }
+</figure>
+
+<button type="button" class="lb-btn lb-close" (click)="close()" aria-label="Schließen">&times;</button>
+@if (hasMany) {
+  <button type="button" class="lb-btn lb-prev" (click)="prev()" aria-label="Vorheriges Bild">&#8249;</button>
+  <button type="button" class="lb-btn lb-next" (click)="next()" aria-label="Nächstes Bild">&#8250;</button>
+}

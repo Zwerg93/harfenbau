@@ -1,18 +1,12 @@
 import { Component } from '@angular/core';
-import {MatDialog} from "@angular/material/dialog";
+import { RouterLink } from '@angular/router';
+import { LightboxDirective } from '../../../../lightbox/lightbox.directive';
 
 @Component({
   selector: 'app-lyra',
   templateUrl: './lyra.component.html',
-  styleUrls: ['./lyra.component.scss']
+  imports: [RouterLink, LightboxDirective],
 })
 export class LyraComponent {
-  showDialog:boolean = true;
-  constructor(private dialog: MatDialog) {}
-
-  openLightbox(imageUrl: string): void {
-    // this.dialog.open(LightboxComponent, {
-    //   data: imageUrl
-    //  });
-  }
+  readonly showDialog = true;
 }

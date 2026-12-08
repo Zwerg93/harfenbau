@@ -1,24 +1,171 @@
-.sidenav-container {
-  height: 100%;
-  color: #ffffff;
-}
+$orange: #daa520;
 
+.sidenav-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+}
 
 .sidenav {
-  background-color: black;
+  background-color: #000;
   width: 280px;
+  border-right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem 1.5rem;
+  // Material-Inhalt soll scrollen können, wenn der Bildschirm niedrig ist
+  ::ng-deep .mat-drawer-inner-container {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
-.sidenav .mat-toolbar {
-  background: inherit;
+.logo-link {
+  display: block;
+  margin: 0 auto 1.5rem;
+  max-width: 200px;
 }
 
-.mat-toolbar.mat-primary {
+.logo {
+  width: 100%;
+  height: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-item {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+
+  &:hover {
+    color: $orange;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    color: $orange;
+    border-left-color: $orange;
+    background: rgba(218, 165, 32, 0.1);
+  }
+}
+
+.nav-contact {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+
+  a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+
+    &:hover { color: $orange; }
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+  outline: none;
+}
+
+/* Mobile: feste Leiste oben mit Name + Hamburger statt schwebendem Icon */
+.mobile-bar {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 56px;
+  padding: 0 0.5rem 0 1rem;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-.navitems{
+.mobile-brand {
+  color: #fff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-btn {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
+  border-radius: 6px;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  &:hover span { background: $orange; }
+}
+
+.main-footer {
+  background: #000;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.95rem;
+
+  p { margin: 0.2rem 0; }
+
+  a {
+    color: #fff;
+    text-decoration: none;
+
+    &:hover { color: $orange; text-decoration: underline; }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: $orange;
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+
+  &:focus { top: 1rem; }
 }

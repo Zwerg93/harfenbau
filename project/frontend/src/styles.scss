@@ -1,53 +1,227 @@
-/* You can add global styles to this file, and also import other style files */
+/* Globale Styles – Farben & Grundlook bleiben wie gehabt (Grün/Orange/Schwarz, Oswald),
+   ergänzt um bessere Lesbarkeit, Fokus-Zustände und mobile Abstände. */
+
+@use '@angular/material' as mat;
+
+:root {
+  --hb-green: #a1b54c;
+  --hb-orange: #daa520;
+  --hb-black: #000;
+  --hb-brown: #5d4037;
+  --hb-focus: #1f4fd6;
+  --hb-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  @include mat.sidenav-overrides((
+    container-background-color: transparent,
+    content-background-color: transparent,
+    content-text-color: #000,
+    container-text-color: #fff,
+    container-shape: 0,
+    scrim-color: rgba(0, 0, 0, 0.55),
+  ));
+  @include mat.dialog-overrides((
+    container-color: transparent,
+    container-elevation-shadow: none,
+    container-shape: 0,
+  ));
+}
 
 html, body {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
   font-family: 'Oswald', sans-serif;
-  background-color: #a1b54c
+  background-color: var(--hb-green);
+  color: #000;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fließtext ruhiger und besser lesbar (vorher alles als h4/h5 in Überschriftengröße) */
+p, li {
+  overflow-wrap: break-word;
+}
+.h3, .h4, .h5 {
+  line-height: 1.5;
+}
+p.h4, p.h5 {
+  font-weight: 300;
+}
+@media (max-width: 767.98px) {
+  p.h4 { font-size: 1.15rem; }
+  p.h5 { font-size: 1.05rem; }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* Gut sichtbarer Tastatur-Fokus überall */
+:focus-visible {
+  outline: 3px solid var(--hb-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Fixe Breiten (w-75/w-50) machen Text am Handy sehr schmal -> dort volle Breite */
+@media (max-width: 767.98px) {
+  .container.w-75, .container.w-50, .w-75.mx-auto, .h5.w-75 {
+    width: 100% !important;
+  }
+  .container.px-5 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .py-5 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
 }
 
 .container {
-  color: #000000
+  color: #000;
 }
 
-.h-30{
-  height:30%
-}
-.h-35{
-  height:35%
-}
-.w-30 {
-  width: 30%;
-}
-.w-35 {
-  width: 35%;
-}
-.w-40 {
-  width: 40%;
+/* Bestehende Hilfsklassen */
+.h-30 { height: 30%; }
+.h-35 { height: 35%; }
+.w-30 { width: 30%; }
+.w-35 { width: 35%; }
+.w-40 { width: 40%; }
+.w-85 { width: 85%; }
+
+.orange { background-color: var(--hb-orange); }
+.green { background-color: var(--hb-green); }
+.twhite, .white { color: #fff; }
+.tblack { color: #000; }
+
+/* Seitenkopf-Bilder (bg-custom) – Titel lesbar über dem Bild */
+.bg-custom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+
+  > p, > h1, > h2 {
+    position: relative;
+    margin: 0;
+    padding: 2rem 1rem !important;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%);
+  }
+
+  > div[class^='py-'] { display: none; }
 }
 
-.w-85 {
-  width: 85%;
+/* ---------- Instrument-Detailseiten ---------- */
+.detail-header {
+  padding-top: 2.5rem;
+  padding-bottom: 1rem;
+  text-align: center;
+
+  h1 {
+    color: #fff;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.5rem 0 0;
+  }
 }
 
-.orange{
-  background-color: #daa520;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+  }
 }
 
-.green{
-  background-color: #a1b54c;
+/* Technische Daten als Karte, auf Desktop mitlaufend */
+.sticky-list {
+  position: sticky;
+  top: 1.5rem;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: var(--hb-radius);
+  padding: 1.25rem 1.25rem 0.5rem;
+  margin-top: 1rem;
+
+  p.h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.1rem;
+    opacity: 0.75;
+  }
+
+  p.h5 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.9rem;
+  }
 }
-.twhite{
-  color:#ffffff;
-}
-.tblack{
-  color: black;
+@media (max-width: 767.98px) {
+  .sticky-list { position: static; }
 }
 
+/* ---------- Lightbox ---------- */
+.lightbox-thumb {
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 4px;
 
-$section-orange: #daa520;
-$section-green: #a1b54c;
+  &:hover {
+    transform: scale(1.015);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+}
+
+.cdk-overlay-backdrop.lightbox-backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-panel .mat-mdc-dialog-surface {
+  overflow: visible;
+}
+
+/* Videos / Karten immer responsiv */
+.ratio {
+  border-radius: var(--hb-radius);
+  overflow: hidden;
+}
+
+/* Wer Animationen reduziert haben möchte, bekommt keine */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

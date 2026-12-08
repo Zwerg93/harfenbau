@@ -1,37 +1,54 @@
-<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav" fixedInViewport
-               [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
-               [mode]="(isHandset$ | async) ? 'over' : 'side'"
-               [opened]="(isHandset$ | async) === false">
-    <img class=" mx-5 my-5 img-fluid" src="assets/Logo1.png" alt="" srcset="">
+    [attr.role]="isHandset() ? 'dialog' : 'navigation'"
+    [attr.aria-label]="'Hauptmenü'"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()">
+    <a routerLink="/home" class="logo-link" (click)="closeOnHandset()" aria-label="Zur Startseite">
+      <img class="logo" src="assets/Logo1.png" alt="Harfenbau Reschenhofer" width="200" height="200">
+    </a>
 
-    <mat-list class="mx-5 h5">
-      <p class="my-3 navitems"[routerLink]="['home']">Home</p>
-      <p class="my-3 navitems" [routerLink]="['harfen-aus-meisterhand']">Harfen aus Meisterhand</p>
-      <p class="my-3 navitems" [routerLink]="['franz-reschenhofer']">Franz Reschenhofer</p>
-      <p class="my-3 navitems" [routerLink]="['instrumente']">Instrumente</p>
-      <p class="my-3 navitems" [routerLink]="['instrumente/details/windharfen']">Windharfen</p>
-      <p class="my-3 navitems" [routerLink]="['galerie']">Galerie</p>
-      <p class="my-3 navitems" [routerLink]="['harfenlehrer']">Harfenlehrer</p>
-      <p class="my-3 navitems" [routerLink]="['ausstellungen']">Ausstellungen</p>
-      <p class="my-3 navitems" [routerLink]="['seminare']">Seminare</p>
-      <p class="my-3 navitems" [routerLink]="['kontakt']">Kontakt</p>
-      <p class="my-3 navitems" [routerLink]="['impressum']">Impressum</p>
-    </mat-list>
+    <nav class="nav-list">
+      @for (item of items; track item.path) {
+        <a class="nav-item"
+           [routerLink]="item.path"
+           routerLinkActive="active"
+           ariaCurrentWhenActive="page"
+           [routerLinkActiveOptions]="{ exact: item.path === '/instrumente' }"
+           (click)="closeOnHandset()">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="nav-contact">
+      <a href="tel:+436766308667"><span aria-hidden="true">&#9742;</span> 0676 630 8667</a>
+      <a href="mailto:info@harfenbau.at"><span aria-hidden="true">&#9993;</span> info&#64;harfenbau.at</a>
+    </div>
   </mat-sidenav>
 
-  <mat-sidenav-content>
-    <button class="sticky-md-top"
-            type="button"
-            aria-label="Toggle sidenav"
-            mat-icon-button
-            (click)="drawer.toggle()"
-            *ngIf="isHandset$ | async">
-      <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
-    </button>
-    <router-outlet></router-outlet>
+  <mat-sidenav-content class="page">
+    @if (isHandset()) {
+      <header class="mobile-bar">
+        <a routerLink="/home" class="mobile-brand">Harfenbau Reschenhofer</a>
+        <button type="button" class="menu-btn" (click)="toggle()"
+          [attr.aria-expanded]="drawer.opened" aria-label="Menü öffnen">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+    }
+
+    <main id="main" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <footer class="main-footer">
+      <p>&copy; {{ year }} Harfenbau Reschenhofer &middot; Handenberg 25, A-5144 Handenberg</p>
+      <p>
+        <a routerLink="/kontakt">Kontakt</a> &middot;
+        <a routerLink="/impressum">Impressum</a> &middot;
+        <a href="tel:+436766308667">0676 630 8667</a>
+      </p>
+    </footer>
   </mat-sidenav-content>
 </mat-sidenav-container>
-
-</body>
