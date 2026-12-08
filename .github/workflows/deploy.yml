@@ -24,8 +24,10 @@ on:
         options: [dev, live]
         default: dev
 
+# Alle Uploads gehen auf denselben FTP-Server -> immer nacheinander, nie parallel
+# (sonst Timeout wegen Verbindungslimit des Servers)
 concurrency:
-  group: deploy-${{ github.event.inputs.target || (github.ref_name == 'main' && 'live' || 'dev') }}
+  group: ftp-deploy
   cancel-in-progress: false
 
 jobs:
@@ -40,10 +42,10 @@ jobs:
 
     steps:
       - name: Code auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Node.js einrichten
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
