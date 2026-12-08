@@ -30,7 +30,7 @@ Der Workflow rechnet mit genau dieser Einschränkung: Live ist dann `./`, Dev is
 
 | Name | Wert |
 |---|---|
-| `FTP_SERVER` | `ftp.harfenbau.at` |
+| `FTP_SERVER` | `cp210.sp-server.net` (siehe Hinweis unten) |
 | `FTP_USERNAME` | `deploy@harfenbau.at` |
 | `FTP_PASSWORD` | das Passwort aus Schritt 1 |
 
@@ -55,3 +55,8 @@ Optional, als Schutz vor versehentlichem Live-Upload: Unter **Settings → Envir
 - **Dateien landen in einem falschen Unterordner:** Beim FTP-Konto ist nicht `public_html` als Verzeichnis eingestellt. Prüfe das in cPanel → FTP-Konten, Spalte „Pfad“. Dort muss `/home/harfenbauadm/public_html` stehen.
 
 Beim ersten Lauf werden alle Dateien hochgeladen, danach nur noch geänderte. Alte, von Hand hochgeladene Dateien bleiben liegen und stören nicht. Der Ordner `dev/` wird beim Live-Upload nie angefasst.
+
+## Hinweis zum FTP-Server
+`ftp.harfenbau.at` (wird in cPanel angezeigt) hat **keinen DNS-Eintrag**, weil die DNS der Domain bei schreinerdns.at liegen.
+Deshalb ist `FTP_SERVER` auf den echten Servernamen des Hosters gesetzt: **`cp210.sp-server.net`**. Auf diesen Namen ist auch das FTPS-Zertifikat ausgestellt.
+Zieht der Hoster die Seite einmal auf einen anderen Server um, muss dieses Secret angepasst werden. Den neuen Namen findest du in cPanel rechts unter „Serverinformationen“ → Hostname.
